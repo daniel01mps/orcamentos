@@ -1,0 +1,6 @@
+import { z } from "zod";
+export const ClientSchema = z.object({ name: z.string().min(1), cpfCnpj: z.string().optional(), address: z.string().optional(), contact: z.string().optional(), phone: z.string().optional(), email: z.string().email().optional(), notes: z.string().optional() });
+export const ItemSchema = z.object({ code: z.string().optional(), description: z.string().min(1), unit: z.string().optional(), defaultPrice: z.number().min(0), type: z.enum(["SERVICE","MATERIAL"]), isActive: z.boolean().optional() });
+export const QuoteItemInput = z.object({ itemId: z.number().optional(), description: z.string().min(1), quantity: z.number().positive(), unitPrice: z.number().min(0), discountPercent: z.number().min(0).max(100).optional(), discountValue: z.number().min(0).optional() });
+export const QuoteInput = z.object({ clientId: z.number(), issueDate: z.string().datetime().optional(), validityDays: z.number().min(1), headerDiscountValue: z.number().min(0).default(0), notes: z.string().optional(), items: z.array(QuoteItemInput).min(1) });
+export type TQuoteInput = z.infer<typeof QuoteInput>;

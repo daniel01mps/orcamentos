@@ -1,0 +1,136 @@
+##############################################################
+# STATUS / CONFIGURAÇÕES
+##############################################################
+
+### Testar API
+GET http://localhost:4000/health
+
+### Listar configurações da empresa
+GET http://localhost:4000/settings
+
+### Atualizar dados da empresa
+PUT http://localhost:4000/settings
+Content-Type: application/json
+
+{
+  "name": "Renovar Climatização LTDA",
+  "phone": "85 992938166",
+  "email": "renovarfortaleza@gmail.com",
+  "address": "Fortaleza/CE"
+}
+
+##############################################################
+# CLIENTES
+##############################################################
+
+### Listar clientes
+GET http://localhost:4000/clients
+
+### Criar cliente
+POST http://localhost:4000/clients
+Content-Type: application/json
+
+{
+  "name": "Cliente Teste",
+  "cpfCnpj": "12345678901",
+  "email": "cliente@teste.com",
+  "phone": "85999999999"
+}
+
+### Atualizar cliente (troque o :id)
+PUT http://localhost:4000/clients/1
+Content-Type: application/json
+
+{
+  "name": "Cliente Teste Atualizado",
+  "phone": "85988888888"
+}
+
+### Deletar cliente
+DELETE http://localhost:4000/clients/1
+
+##############################################################
+# ITENS
+##############################################################
+
+### Listar itens
+GET http://localhost:4000/items
+
+### Criar item
+POST http://localhost:4000/items
+Content-Type: application/json
+
+{
+  "description": "Serviço de Instalação",
+  "unit": "un",
+  "defaultPrice": 300,
+  "type": "SERVICE"
+}
+
+### Atualizar item (troque o :id)
+PUT http://localhost:4000/items/1
+Content-Type: application/json
+
+{
+  "description": "Serviço de Instalação (Atualizado)",
+  "defaultPrice": 350
+}
+
+### Deletar item
+DELETE http://localhost:4000/items/1
+
+##############################################################
+# ORÇAMENTOS
+##############################################################
+
+### Pré-visualizar orçamento (sem salvar no banco)
+POST http://localhost:4000/quotes/preview
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "validityDays": 7,
+  "headerDiscountValue": 50,
+  "items": [
+    { "description": "Tubulação 3/8 + 1/4", "quantity": 1, "unitPrice": 130 },
+    { "description": "Fita PVC", "quantity": 1, "unitPrice": 12 }
+  ]
+}
+
+### Visualizar orçamento em HTML
+POST http://localhost:4000/quotes/preview/html
+Content-Type: application/json
+
+{
+  "clientId": 1,
+  "validityDays": 7,
+  "headerDiscountValue": 50,
+  "items": [
+    { "description": "Serviço de Instalação", "quantity": 2, "unitPrice": 300 }
+  ]
+}
+
+### Criar orçamento definitivo (salvar no banco)
+POST http://localhost:4000/quotes
+Content-Type: application/json
+
+{
+  "clientId": 2,
+  "validityDays": 7,
+  "headerDiscountValue": 50,
+  "items": [
+    { "description": "Serviço de Instalação", "quantity": 2, "unitPrice": 300 }
+  ]
+}
+
+
+### Listar orçamentos
+GET http://localhost:4000/quotes
+
+### Buscar orçamento específico (troque o :id)
+GET http://localhost:4000/quotes/1
+
+
+### Gerar PDF de orçamento
+GET http://localhost:4000/quotes/1/pdf
+

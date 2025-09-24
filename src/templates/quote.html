@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Orçamento Nº {{ORC_NUM}}</title>
+  <link rel="stylesheet" href="quote.css" />
+</head>
+<body>
+  <header>
+    <h1>{{EMPRESA_NOME}}</h1>
+    <p>{{EMPRESA_CONTATOS}}</p>
+    <p>Orçamento Nº {{ORC_NUM}} • Data {{ORC_DATA}} • Validade {{ORC_VALIDADE}} dias</p>
+  </header>
+
+  <section class="cliente">
+    <h2>Cliente</h2>
+    <p><strong>Nome:</strong> {{CLIENTE_NOME}}</p>
+    <p><strong>Documento:</strong> {{CLIENTE_DOC}}</p>
+  </section>
+
+  <section class="itens">
+    <h2>Serviços e Materiais</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Qtd</th>
+          <th>Descrição</th>
+          <th>Unit</th>
+          <th>Desc.</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ITENS_TBODY}}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="totais">
+    <p>Subtotal: {{SUBTOTAL}}</p>
+    <p>Desconto: {{DESCONTO}}</p>
+    <p class="total">Valor Final: {{TOTAL}}</p>
+  </section>
+
+<footer>
+  <p>__________________________________________</p>
+  <p>Assinatura do Cliente</p>
+</footer>
+</body>
+</html>
